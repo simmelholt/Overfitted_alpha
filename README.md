@@ -2,26 +2,6 @@
 
 *This repository contains a collection of notebooks I have developed to showcase a range of models. The notebooks draw upon methodologies and ideas from academic literature and other sources. Using sample data, each notebook demonstrates how a model can be implemented and applied in practice.*
 
-## Kalman Filter Regime-Switching UIP Model
-
-The Kalman notebook implements a **time-varying linear regression via a Kalman filter** to estimate the relationship between EUR/USD returns and the EUR–USD interest rate differential, testing the **Uncovered Interest Rate Parity** hypothesis in a setting where the sensitivity between the two is allowed to drift over time rather than being estimated once and held fixed.
-
-The method works by:
-- Framing the regression as a linear-Gaussian state-space model, with the alpha and beta coefficients as a hidden state that follows a random walk
-- Estimating the initial state via OLS, then calibrating the process and measurement noise via MLE 
-- Running the Kalman filter on a held-out test window to produce a day-by-day filtered beta, compared against a naive rolling-OLS beta
-- Clustering the filtered beta into persistent low/medium/high-sensitivity regimes using a Gaussian Hidden Markov Model, and characterizing each regime's return distribution and annualized performance
-
-The data used here are **daily USD and EUR 3-month OIS swap rates and the EUR/USD exchange rate**.
-
-
-| Metric                 | Low    | Medium | High  |
-|------------------------|--------|--------|-------|
-| Days in regime         | 215    | 734    | 512   |
-| Annualized mean return | -6.05% | -2.07% | 3.14% |
-| Annualized volatility  | 7.89%  | 7.37%  | 7.00% |
-
-![Filtered beta colored by HMM regime](Regimes.png)
 
 
 # Risk-Neutral Densities from Swaption Smiles
@@ -73,4 +53,27 @@ The data used here are **Goldman Sachs factor portfolios**, applied as the set o
 | SHORT       | US Earnings Yield Long     | -0.0846 |
 | SHORT       | GS US Low Mgmt Quality     | -0.0657 |
 | SHORT       | GS Bond Proxies            | -0.0627 |
+
+
+
+## Kalman Filter Regime-Switching UIP Model
+
+The Kalman notebook implements a **time-varying linear regression via a Kalman filter** to estimate the relationship between EUR/USD returns and the EUR–USD interest rate differential, testing the **Uncovered Interest Rate Parity** hypothesis in a setting where the sensitivity between the two is allowed to drift over time rather than being estimated once and held fixed.
+
+The method works by:
+- Framing the regression as a linear-Gaussian state-space model, with the alpha and beta coefficients as a hidden state that follows a random walk
+- Estimating the initial state via OLS, then calibrating the process and measurement noise via MLE 
+- Running the Kalman filter on a held-out test window to produce a day-by-day filtered beta, compared against a naive rolling-OLS beta
+- Clustering the filtered beta into persistent low/medium/high-sensitivity regimes using a Gaussian Hidden Markov Model, and characterizing each regime's return distribution and annualized performance
+
+The data used here are **daily USD and EUR 3-month OIS swap rates and the EUR/USD exchange rate**.
+
+
+| Metric                 | Low    | Medium | High  |
+|------------------------|--------|--------|-------|
+| Days in regime         | 215    | 734    | 512   |
+| Annualized mean return | -6.05% | -2.07% | 3.14% |
+| Annualized volatility  | 7.89%  | 7.37%  | 7.00% |
+
+![Filtered beta colored by HMM regime](Regimes.png)
   
